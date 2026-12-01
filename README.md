@@ -1,14 +1,84 @@
-# SpectraSuite 3.3.0
+<p align="center">
+  <img src="spectrasuite_logo.svg" alt="SpectraSuite logo" width="110">
+</p>
 
-SpectraSuite is a free desktop application for scientific data plotting and
-analysis. It includes working FT-IR, XRD, UV-Vis, Raman, General 2D, and General
-3D workspaces, plus preview XPS, LIBS, and Fluid Dynamics workspaces.
-Multi-X/Multi-Y remains disabled. Version 3.3.0 adds the export center,
-image digitizer and consistent file drops. The application title shows 3.3.0;
-the earlier 3.2.0 installer does not contain these updates.
+<h1 align="center">SpectraSuite</h1>
 
-The application is designed to work offline. Scientific data stays on the
-computer unless the user explicitly saves or exports it.
+<p align="center">
+  Free, offline desktop app for plotting and analysing spectroscopy data<br>
+  FT-IR · XRD · UV-Vis · Raman · XPS · LIBS · 2D/3D plots · image-to-data
+</p>
+
+<p align="center">
+  <a href="https://github.com/VASU4470/Spectra-Suite-version-3/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/VASU4470/Spectra-Suite-version-3?sort=semver"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
+  <img alt="Platforms" src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS-lightgrey">
+  <img alt="Offline" src="https://img.shields.io/badge/works-offline-brightgreen">
+</p>
+
+![SpectraSuite FT-IR workspace](docs/images/ftir-workspace.png)
+
+*FT-IR workspace showing a synthetic example spectrum. Your data never leaves your computer.*
+
+## Download
+
+Get the installer for your system from the
+[latest release](https://github.com/VASU4470/Spectra-Suite-version-3/releases/latest).
+Python, Git and pip are **not** needed.
+
+| Your computer | Download this file | First install |
+| --- | --- | --- |
+| Windows 10/11 (64-bit) | `SpectraSuite-<version>-windows-x64-unsigned-setup.exe` | Run the setup |
+| Mac with Apple Silicon (M1 or later) | `SpectraSuite-<version>-macos-arm64-unsigned.dmg` | Open the image, drag SpectraSuite to Applications |
+| Mac with Intel processor | `SpectraSuite-<version>-macos-x86_64-unsigned.dmg` | Open the image, drag SpectraSuite to Applications |
+
+The `.pkg` files on the release page are update packages for Macs that already
+have SpectraSuite; you do not need them for a first install. Checksums
+(`SHA256SUMS-*.txt`) are attached so you can verify a download.
+
+### Installing unsigned builds
+
+The installers are not yet signed with a publisher certificate, so your
+operating system will show a warning the first time. This is expected.
+
+- **Windows:** if SmartScreen says "Windows protected your PC", click
+  **More info → Run anyway**.
+- **macOS:** if macOS says the app cannot be opened, **right-click** (or
+  Control-click) SpectraSuite in Applications, choose **Open**, then confirm.
+  If that option is missing, open **System Settings → Privacy & Security**
+  and choose **Open Anyway** for SpectraSuite.
+
+Do not turn off your system security settings. If you prefer, you can
+[run from source](#run-from-source) instead.
+
+## What it does
+
+- **Spectroscopy workspaces** (FT-IR, XRD, UV-Vis, Raman) with peak detection,
+  smoothing, baselines, derivatives, overlays and stacked plots
+- **Preview workspaces** for XPS, LIBS and fluid-dynamics data
+- **General 2D and 3D plotters** with editable tables and calculated columns
+- **Image to data**: digitize points from a published graph image
+- **Publication export**: PDF, SVG, PNG, JPEG and TIFF at journal sizes,
+  batch export and PDF reports
+- **Offline and private**: no account, no data upload; update checks can be
+  switched off ([details](#updates-and-privacy))
+
+<p align="center">
+  <img src="docs/images/home.png" alt="SpectraSuite home screen" width="48%">
+  <img src="docs/images/xrd-workspace.png" alt="SpectraSuite XRD workspace" width="48%">
+</p>
+
+## Citing SpectraSuite
+
+If SpectraSuite helps your work, please cite it. GitHub's **Cite this
+repository** button (right-hand sidebar) provides the reference from
+[CITATION.cff](CITATION.cff).
+
+## Feature details
+
+Some sections below were written for earlier versions and describe the
+features in more depth; the release notes in [CHANGELOG.md](CHANGELOG.md)
+list what changed in each version.
 
 ## Export center and workspace previews
 
@@ -245,17 +315,16 @@ required and no installation identifier is collected. The menu also provides
 a privacy/preferences dialog and a stable interface location for optional
 sign-in or signed offline licenses if a commercial edition is introduced later.
 
-## Installer candidates
+## Installers and releases
 
-Version 3.3.0 is distributed as test release `v3.3.0-rc.1`. Native
-Windows setup, Apple Silicon/Intel Mac disk images, and Ubuntu/Debian packages
-are built by the **Installer candidates** workflow. Candidates bundle Python
-and application dependencies, include checksums, and are startup-tested after
-installation. Windows/Mac candidates are not publisher-signed or notarized.
-See [release preparation](packaging/RELEASE.md) for download formats and remaining
-release gates. The publication workflow verifies all six test jobs, four
-installer jobs, matching source trees and asset checksums before publishing.
-Download the latest test from [GitHub Releases](https://github.com/VASU4470/Spectra-Suite-version-3/releases).
+Windows setup and Apple Silicon/Intel Mac disk images are built by the
+**Installer candidates** workflow and published by the main-branch publication
+workflow only after every Windows and Mac test and installer job passes for the
+same commit. Installers bundle Python and all dependencies, include checksums,
+and are startup-tested after installation. Windows and Mac builds are not
+publisher-signed or notarized yet. See [release preparation](packaging/RELEASE.md)
+for download formats and remaining release gates. Download from
+[GitHub Releases](https://github.com/VASU4470/Spectra-Suite-version-3/releases/latest).
 
 ## Run from source
 
@@ -278,16 +347,14 @@ python launcher.py
 
 In VS Code, select the virtual-environment interpreter and press F5. Choose
 **SpectraSuite — desktop application** to launch `launcher.py`, regardless of
-which source file is open. Confirm **SpectraSuite 3.3.0** in the window title
-and **Image to data…** on Home. Close any earlier running app before testing.
+which source file is open. Confirm the version in the window title and **Image to data…** on Home. Close any earlier running app before testing.
 
 The GitHub Actions workflow compiles and lints the project, runs numerical and
 off-screen PySide6 tests, validates image/PDF export, builds the PyInstaller
-application, and starts the packaged result on Windows, macOS, and Ubuntu with
-Python 3.11 and 3.12.
+application, and starts the packaged result on Windows and macOS.
 
 ## License
 
-SpectraSuite 3.3.0 is distributed under the [MIT License](LICENSE). A signed
-installer has not yet been published; the source workflow above remains the
-recommended testing path.
+SpectraSuite is distributed under the [MIT License](LICENSE). Installers are
+not yet signed with a publisher certificate; see
+[Installing unsigned builds](#installing-unsigned-builds).

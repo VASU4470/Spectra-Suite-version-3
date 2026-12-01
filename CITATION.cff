@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use SpectraSuite in your work, please cite it using these metadata."
+title: "SpectraSuite"
+abstract: "Free, offline desktop application for plotting and analysing spectroscopy data (FT-IR, XRD, UV-Vis, Raman, XPS, LIBS) with general 2D/3D plotting and image-to-data digitizing."
+type: software
+version: "3.5.4"
+date-released: "2026-11-17"
+license: MIT
+repository-code: "https://github.com/VASU4470/Spectra-Suite-version-3"
+url: "https://github.com/VASU4470/Spectra-Suite-version-3/releases/latest"
+authors:
+  - alias: "VASU4470"
+keywords:
+  - spectroscopy
+  - FT-IR
+  - XRD
+  - UV-Vis
+  - Raman
+  - chemistry education
+  - data visualisation
